@@ -135,6 +135,7 @@ public partial class AudioManager : Node
 	void SalvarConfig()
 	{
 		var cfg = new ConfigFile();
+		cfg.Load(CaminhoConfig); // preserva outras seções (ex.: acessibilidade)
 		cfg.SetValue("audio", "sfx", VolumeSfx);
 		cfg.SetValue("audio", "musica", VolumeMusica);
 		cfg.SetValue("audio", "mudo", Mudo);

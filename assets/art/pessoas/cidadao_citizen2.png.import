@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv1elxuxwo445"
-path="res://.godot/imported/visitante.svg-fbffb87c5f3cf795756d2a7ff9b131df.ctex"
+uid="uid://rgma8vr5dk1b"
+path="res://.godot/imported/cidadao_citizen2.png-11893a717acae93b5c74eec2884d66eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/visitante.svg"
-dest_files=["res://.godot/imported/visitante.svg-fbffb87c5f3cf795756d2a7ff9b131df.ctex"]
+source_file="res://assets/art/pessoas/cidadao_citizen2.png"
+dest_files=["res://.godot/imported/cidadao_citizen2.png-11893a717acae93b5c74eec2884d66eb.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

@@ -10,3 +10,7 @@ Ficha = "[b]Identificação[/b]\nO lobo-guará é o maior canídeo da América d
 Fontes = "ICMBio — PAN Lobo-guará: https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-lobo-guara\nZoológico de Brasília — Lobo-guará: https://www.zoo.df.gov.br/lobo-guara\nPró-Carnívoros — Lobo-guará: https://procarnivoros.org.br/animais/lobo-guara/"
 SpritePath = "res://assets/art/lobo_guara.png"
 Cor = Color(0.84, 0.43, 0.18, 1)
+SpriteAndar = "res://assets/art/animais/lobo_guara_andar.png"
+SpriteParado = "res://assets/art/animais/lobo_guara_parado.png"
+LarguraQuadro = 64
+EscalaMapa = 2.0

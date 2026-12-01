@@ -10,3 +10,7 @@ Ficha = "[b]Identificação[/b]\nÉ o maior tamanduá do mundo, com focinho alon
 Fontes = "ICMBio — Ficha de Myrmecophaga tridactyla: https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/primatas-brasileiros/arquivos/fichas_xenathra/fichas_2019_2021/cingulata/dasypodidae/pilosa/myrmecophagidae/ficha-myrmecophaga-tridactyla.pdf\nZoológico de Brasília — Tamanduá-bandeira: https://www.zoo.df.gov.br/tamandua-bandeira-myrmecophaga-tridactyla"
 SpritePath = "res://assets/art/tamandua_bandeira.png"
 Cor = Color(0.69, 0.59, 0.42, 1)
+SpriteAndar = "res://assets/art/animais/tamandua_bandeira_andar.png"
+SpriteParado = "res://assets/art/animais/tamandua_bandeira_parado.png"
+LarguraQuadro = 96
+EscalaMapa = 1.5

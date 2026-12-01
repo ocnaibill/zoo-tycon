@@ -108,6 +108,26 @@ public partial class TesteCaptura : Node
 		Cuidado(f, 0); Cuidado(f, 1);
 		await Frames(4);
 		await Salvar("07_fase3_jogo");
+		// depois das animações (construção, animal entrando, árvores brotando)
+		await ToSignal(GetTree().CreateTimer(2.5), Godot.Timer.SignalName.Timeout);
+		await Salvar("12_fase3_animado");
+		Clica(f, "BotaoEncerrar");
+		await Frames(30);
+		await Salvar("13_fase3_noite");
+		FechaModal(f);
+		await ToSignal(GetTree().CreateTimer(0.6), Godot.Timer.SignalName.Timeout);
+		await Salvar("14_fase3_amanhecer_moedas");
+		// demo: última rodada da última fase, com todos os cuidados em dia
+		Clica(f, "BotaoEncerrar");
+		FechaModal(f);
+		for (var i = 0; i < 3; i++)
+		{
+			Clica(f, $"Ponto{i + 1}");
+			Cuidado(f, 0); Cuidado(f, 1); Cuidado(f, 2);
+		}
+		Clica(f, "Ponto1");
+		await ToSignal(GetTree().CreateTimer(4.0), Godot.Timer.SignalName.Timeout);
+		await Salvar("15_fase3_ultima_rodada");
 		f.QueueFree();
 		await Frames(1);
 

@@ -10,3 +10,7 @@ Ficha = "[b]Identificação[/b]\nÉ o maior tatu do mundo: pode passar de 1,5 m 
 Fontes = "ICMBio — Ficha de Priodontes maximus: https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/primatas-brasileiros/arquivos/fichas_xenathra/cingulata/ficha_priodontes_maximus.pdf\nInstituto de Conservação de Animais Silvestres (ICAS) — Tatu-canastra: https://www.icasconservation.org.br/projetos/tatucanastra/"
 SpritePath = "res://assets/art/tatu_canastra.png"
 Cor = Color(0.45, 0.32, 0.20, 1)
+SpriteAndar = "res://assets/art/animais/tatu_canastra_andar.png"
+SpriteParado = "res://assets/art/animais/tatu_canastra_parado.png"
+LarguraQuadro = 64
+EscalaMapa = 1.25
