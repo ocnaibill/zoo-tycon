@@ -136,6 +136,42 @@ texture = ExtResource("5")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="Ponto1" type="Button" parent="Margem/Colunas/Meio/Mapa"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.02
+anchor_top = 0.03
+anchor_right = 0.35
+anchor_bottom = 0.41
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2")
+
+[node name="Ponto2" type="Button" parent="Margem/Colunas/Meio/Mapa"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.33
+anchor_top = 0.64
+anchor_right = 0.66
+anchor_bottom = 0.985
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2")
+
+[node name="Ponto3" type="Button" parent="Margem/Colunas/Meio/Mapa"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.64
+anchor_top = 0.03
+anchor_right = 0.97
+anchor_bottom = 0.41
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2")
+
 [node name="Visitantes" type="Control" parent="Margem/Colunas/Meio/Mapa"]
 unique_name_in_owner = true
 layout_mode = 1
@@ -146,42 +182,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4")
-
-[node name="Ponto1" type="Button" parent="Margem/Colunas/Meio/Mapa"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 0
-anchor_left = 0.03
-anchor_top = 0.04
-anchor_right = 0.29
-anchor_bottom = 0.34
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2")
-
-[node name="Ponto2" type="Button" parent="Margem/Colunas/Meio/Mapa"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 0
-anchor_left = 0.35
-anchor_top = 0.58
-anchor_right = 0.61
-anchor_bottom = 0.88
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2")
-
-[node name="Ponto3" type="Button" parent="Margem/Colunas/Meio/Mapa"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 0
-anchor_left = 0.66
-anchor_top = 0.06
-anchor_right = 0.92
-anchor_bottom = 0.36
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2")
 
 [node name="PontosArvore" type="Control" parent="Margem/Colunas/Meio/Mapa"]
 unique_name_in_owner = true

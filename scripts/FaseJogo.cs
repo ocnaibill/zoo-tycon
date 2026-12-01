@@ -30,6 +30,10 @@ public partial class FaseJogo : Control
 
 	PontoRecinto[] _pontos;
 	Control _mapa;
+	Control _camadaFx;
+	ColorRect _noite;
+	int _saldoMostrado = int.MinValue;
+	bool _adiarEfeitoSaldo;
 	FluxoVisitantes _fluxo;
 	Label _tituloFase, _rodada, _saldo, _previsao, _mensagem, _bemEstarTexto, _tituloCuidados;
 	RichTextLabel _objetivo, _infoPonto;
@@ -90,6 +94,7 @@ public partial class FaseJogo : Control
 
 		CriarLinhasDeCuidado();
 		CriarPontosDeArvore();
+		CriarCamadasVisuais();
 
 		_botaoConstruir.Pressed += Construir;
 		_botaoFicha.Pressed += AbrirFichaAtual;
@@ -124,6 +129,43 @@ public partial class FaseJogo : Control
 		_selecionado >= 0 && _selecionado < _sim.Recintos.Count ? _sim.Recintos[_selecionado] : null;
 
 	// ---------- Montagem ----------
+
+	/// <summary>Ambiente vivo do mapa, véu de noite entre rodadas e camada de efeitos (juice).</summary>
+	void CriarCamadasVisuais()
+	{
+		var ambiente = new AmbienteMapa { Name = "Ambiente" };
+		ambiente.SetAnchorsPreset(LayoutPreset.FullRect);
+		_mapa.AddChild(ambiente);
+		_mapa.MoveChild(ambiente, 1); // logo acima do fundo, abaixo dos recintos
+
+		_noite = new ColorRect
+		{
+			Name = "Noite",
+			Color = new Color(0.06f, 0.08f, 0.22f, 0f),
+			MouseFilter = MouseFilterEnum.Ignore,
+		};
+		_noite.SetAnchorsPreset(LayoutPreset.FullRect);
+		_mapa.AddChild(_noite);
+
+		// qualquer forma de fechar o aviso dispara as animações que esperavam por ele
+		_modal.VisibilityChanged += () =>
+		{
+			if (_modal.Visible) return;
+			foreach (var p in _pontos) p.AnimarConstrucao();
+			foreach (var p in _pontosArvore) p.AnimarPlantio();
+		};
+
+		_camadaFx = new Control { Name = "CamadaFx", MouseFilter = MouseFilterEnum.Ignore };
+		_camadaFx.SetAnchorsPreset(LayoutPreset.FullRect);
+		AddChild(_camadaFx);
+		MoveChild(_camadaFx, _modal.GetIndex()); // efeitos abaixo do modal
+		Juice.Camada = _camadaFx;
+	}
+
+	public override void _ExitTree()
+	{
+		if (Juice.Camada == _camadaFx) Juice.Camada = null;
+	}
 
 	void CriarLinhasDeCuidado()
 	{
@@ -249,8 +291,12 @@ public partial class FaseJogo : Control
 			$"Ele chegou com todas as necessidades em {P.NecessidadeInicial}. A cada rodada elas caem; " +
 			"escolha os cuidados do recinto (cobrados ao encerrar a rodada) e acompanhe o bem-estar.\n\n" +
 			"[i]Dica: o bem-estar global é a média de todos os animais e influencia a visitação.[/i]",
-			"Continuar", null,
-			"Ver ficha", () => MostrarFichaAnimal(especie));
+			"Continuar", () => _pontos[id - 1].AnimarConstrucao(),
+			"Ver ficha", () =>
+			{
+				_pontos[id - 1].AnimarConstrucao();
+				MostrarFichaAnimal(especie);
+			});
 	}
 
 	void AlternarCuidado(Cuidado c)
@@ -270,6 +316,11 @@ public partial class FaseJogo : Control
 		}
 
 		AudioManager.Instancia?.TocarSfx(_sim.Planejado(r.Id, c) ? "sfx_confirmar" : "sfx_clique");
+		var botao = _linhas[c].botao;
+		Juice.Punch(botao, 0.08f);
+		var animal = _selecionado >= 0 && _selecionado < _pontos.Length ? _pontos[_selecionado].Animal : null;
+		if (_sim.Planejado(r.Id, c) && animal != null && botao.Icon != null)
+			Juice.Voar(botao.Icon, Juice.Centro(botao), animal.PosicaoCabeca(), animal.Reagir, 1f);
 		Dizer(_sim.Planejado(r.Id, c)
 			? $"{Simulacao.Nome(c)} de {r.Especie?.Nome} planejada: −${_sim.Custo(c)} no fim da rodada."
 			: $"{Simulacao.Nome(c)} de {r.Especie?.Nome} cancelada.");
@@ -292,6 +343,7 @@ public partial class FaseJogo : Control
 		}
 
 		AudioManager.Instancia?.TocarSfx("sfx_plantar");
+		var ponto = _arvoreSelecionada;
 		Dizer($"{arvore.Nome} plantada (−${arvore.Custo}). +{arvore.BonusBemEstar} bem-estar e +{arvore.BonusVisitantes} visitantes.");
 		Atualizar();
 		_modal.Mostrar(
@@ -300,16 +352,24 @@ public partial class FaseJogo : Control
 			$"Efeito: [b]+{arvore.BonusBemEstar}[/b] de bem-estar global e [b]+{arvore.BonusVisitantes}[/b] visitantes por rodada. " +
 			"O efeito entra na previsão imediatamente e é confirmado no fim da rodada.\n\n" +
 			"As árvores também rendem a ficha educativa da espécie.",
-			"Continuar", null,
-			"Ver ficha", () => MostrarFichaArvore(arvore));
+			"Continuar", () => AnimarPlantio(ponto),
+			"Ver ficha", () =>
+			{
+				AnimarPlantio(ponto);
+				MostrarFichaArvore(arvore);
+			});
 	}
 
 	void EncerrarRodada()
 	{
 		if (_fim || _sim.Estado != EstadoFase.EmAndamento) return;
+		var saldoAntes = _sim.Saldo;
 		var r = _sim.Encerrar();
 		AudioManager.Instancia?.TocarSfx("sfx_rodada");
+		_adiarEfeitoSaldo = true;
 		Atualizar();
+		_adiarEfeitoSaldo = false;
+		Anoitecer();
 		var ultima = r.Estado != EstadoFase.EmAndamento;
 		if (ultima)
 		{
@@ -321,6 +381,7 @@ public partial class FaseJogo : Control
 			ultima ? "Ver resultado" : "Próxima rodada",
 			() =>
 			{
+				Amanhecer(r.Visitantes, _sim.Saldo - saldoAntes);
 				if (ultima) MostrarResultado(r);
 				else Dizer($"Rodada {_sim.Rodada} começou. Planeje os cuidados e encerre quando quiser.");
 			});
@@ -333,6 +394,9 @@ public partial class FaseJogo : Control
 		_tituloFase.Text = $"Fase {P.Numero} — {P.Nome}";
 		_rodada.Text = $"Rodada {_sim.Rodada}/{P.Rodadas}";
 		_saldo.Text = $"Saldo: ${_sim.Saldo}";
+		if (_saldoMostrado != int.MinValue && _saldoMostrado != _sim.Saldo && !_adiarEfeitoSaldo)
+			EfeitoSaldo(_sim.Saldo - _saldoMostrado);
+		_saldoMostrado = _sim.Saldo;
 		_saldo.AddThemeColorOverride("font_color", _sim.Saldo < 0 ? TemaUI.Perigo : TemaUI.Texto);
 		_previsao.Text =
 			$"Previsão: gastos ${_sim.DespesaPrevista} (operação ${_sim.DespesaRecorrente} + cuidados ${_sim.DespesaCuidados})" +
@@ -357,7 +421,7 @@ public partial class FaseJogo : Control
 			rotulo.Text = construido
 				? $"{Simulacao.Nome(c)} {atual}→{prevista}{(baixo ? " (baixo!)" : "")}"
 				: Simulacao.Nome(c);
-			barra.Value = atual;
+			AnimarBarra(barra, atual);
 			PintarBarra(barra, baixo);
 			botao.SetPressedNoSignal(construido && _sim.Planejado(r.Id, c));
 			botao.Text = (construido && _sim.Planejado(r.Id, c) ? "Feito " : "Cuidar ") + $"${_sim.Custo(c)}";
@@ -367,7 +431,7 @@ public partial class FaseJogo : Control
 				: "";
 		}
 
-		_barraBemEstar.Value = _sim.BemEstar;
+		AnimarBarra(_barraBemEstar, _sim.BemEstar);
 		PintarBarra(_barraBemEstar, _sim.AnimaisAcolhidos > 0 && _sim.BemEstarPrevisto < P.MetaBemEstar);
 		_bemEstarTexto.Text = _sim.AnimaisAcolhidos > 0
 			? $"Bem-estar global {_sim.BemEstar}→{_sim.BemEstarPrevisto} (meta {P.MetaBemEstar})"
@@ -378,23 +442,22 @@ public partial class FaseJogo : Control
 			var selecionado = i == _selecionado;
 			if (i >= P.NumeroRecintos)
 			{
-				_pontos[i].Aplicar($"Ponto {i + 1}", $"Disponível na fase {i + 1}", EstadoPonto.Bloqueado, selecionado, null, TemaUI.TextoFraco);
+				_pontos[i].Aplicar($"Ponto {i + 1}", $"Disponível na fase {i + 1}", EstadoPonto.Bloqueado, selecionado, null, 0);
 				continue;
 			}
 
 			var recinto = _sim.Recinto(i + 1);
 			if (recinto == null) continue;
-			var sprite = recinto.Especie?.CarregarSprite();
 			if (recinto.Construido)
 				_pontos[i].Aplicar(
 					recinto.Especie?.Nome ?? $"Recinto {recinto.Id}",
 					$"Recinto {recinto.Id} · bem-estar {_sim.BemEstarRecinto(recinto.Id)}",
-					EstadoPonto.Construido, selecionado, sprite, recinto.Especie?.Cor ?? TemaUI.Ambar);
+					EstadoPonto.Construido, selecionado, recinto.Especie, _sim.BemEstarRecinto(recinto.Id));
 			else
 				_pontos[i].Aplicar(
 					$"Ponto {recinto.Id}",
 					$"Livre para {recinto.Especie?.Nome ?? "o próximo animal"}",
-					EstadoPonto.Livre, selecionado, null, recinto.Especie?.Cor ?? TemaUI.Ambar);
+					EstadoPonto.Livre, selecionado, recinto.Especie, 0);
 		}
 
 		var mostrarArvores = P.PermiteArvores;
@@ -516,14 +579,19 @@ public partial class FaseJogo : Control
 	{
 		if (_mapa == null) return;
 		var destinos = new List<Vector2>();
+		var bemEstar = new List<int>();
+		var trilha = _mapa.Size.Y * 0.61f;
 		for (var i = 0; i < _pontos.Length && i < _sim.Recintos.Count; i++)
 		{
 			var r = _sim.Recintos[i];
 			if (!r.Construido) continue;
 			var p = _pontos[i];
-			destinos.Add(new Vector2(p.Position.X + p.Size.X / 2f, p.Position.Y + p.Size.Y / 2f));
+			var centroY = p.Position.Y + p.Size.Y / 2f;
+			var borda = centroY < trilha ? p.Position.Y + p.Size.Y : p.Position.Y;
+			destinos.Add(new Vector2(p.Position.X + p.Size.X / 2f, borda));
+			bemEstar.Add(_sim.BemEstarRecinto(r.Id));
 		}
-		_fluxo.Configurar(destinos, _mapa.Size.Y * 0.61f);
+		_fluxo.Configurar(destinos, trilha, bemEstar);
 		_fluxo.DefinirVisitantes(_sim.VisitantesPrevistos);
 	}
 
@@ -533,6 +601,60 @@ public partial class FaseJogo : Control
 		_mensagem.AddThemeColorOverride("font_color", erro ? new Color(1f, 0.72f, 0.62f) : TemaUI.Texto);
 		var t = CreateTween();
 		t.TweenProperty(_mensagem, "modulate", Colors.White, 0.55f);
+	}
+
+	// ---------- Efeitos (juice) ----------
+
+	void AnimarPlantio(int ponto)
+	{
+		foreach (var p in _pontosArvore)
+			if (p.Ponto == ponto) p.AnimarPlantio();
+	}
+
+	static void AnimarBarra(ProgressBar barra, double valor)
+	{
+		if (Mathf.IsEqualApprox((float)barra.Value, (float)valor)) return;
+		barra.CreateTween().TweenProperty(barra, "value", valor, 0.35f)
+			.SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+	}
+
+	void EfeitoSaldo(int delta)
+	{
+		Juice.Punch(_saldo, 0.22f);
+		var cor = delta >= 0 ? TemaUI.Verde : TemaUI.Perigo;
+		_saldo.Modulate = new Color(cor.R * 1.4f, cor.G * 1.4f, cor.B * 1.4f);
+		_saldo.CreateTween().TweenProperty(_saldo, "modulate", Colors.White, 0.6f);
+		var texto = delta >= 0 ? $"+${delta}" : $"−${-delta}";
+		Juice.TextoFlutuante(texto, Juice.Centro(_saldo) + new Vector2(0, 46f), cor.Lightened(0.2f));
+	}
+
+	/// <summary>Fim de rodada: o mapa escurece (a noite passa enquanto o resumo é lido).</summary>
+	void Anoitecer()
+	{
+		_noite.CreateTween().TweenProperty(_noite, "color:a", 0.5f, 0.6f).SetTrans(Tween.TransitionType.Sine);
+	}
+
+	/// <summary>Amanhece e a receita dos visitantes voa, moeda a moeda, até o saldo.</summary>
+	void Amanhecer(int visitantes, int deltaSaldo)
+	{
+		_noite.CreateTween().TweenProperty(_noite, "color:a", 0f, 0.9f).SetTrans(Tween.TransitionType.Sine);
+		var moedas = Mathf.Clamp(visitantes / 10, visitantes > 0 ? 3 : 0, Preferencias.ReduzirMovimento ? 3 : 12);
+		var destino = Juice.Centro(_saldo);
+		var tex = Juice.Tex("moeda");
+		var origemMapa = _mapa.GetGlobalTransformWithCanvas();
+		var rng = new RandomNumberGenerator();
+		for (var i = 0; i < moedas; i++)
+		{
+			var origem = origemMapa * new Vector2(rng.RandfRange(0.1f, 0.9f) * _mapa.Size.X, _mapa.Size.Y * 0.61f);
+			var ultima = i == moedas - 1;
+			Juice.Voar(tex, origem, destino, () =>
+			{
+				AudioManager.Instancia?.TocarSfx("sfx_clique");
+				Juice.Punch(_saldo, 0.12f);
+				if (ultima) EfeitoSaldo(deltaSaldo);
+			}, 2.5f, 0.7f, 0.25f + i * 0.07f);
+		}
+		if (moedas == 0 && deltaSaldo != 0) EfeitoSaldo(deltaSaldo);
 	}
 
 	// ---------- Janelas ----------
@@ -682,6 +804,7 @@ public partial class FaseJogo : Control
 
 		if (r.Estado == EstadoFase.Vitoria)
 		{
+			Juice.ChuvaDePetalas(P.Numero >= SessaoPartida.UltimaFase ? 6f : 3.5f);
 			var ultima = P.Numero >= SessaoPartida.UltimaFase;
 			if (ultima)
 			{

@@ -40,6 +40,10 @@ public partial class MenuInicial : Control
 		};
 		_mudo.Toggled += ativo => AudioManager.Instancia?.DefinirMudo(ativo);
 
+		var reduzir = GetNode<CheckBox>("%ReduzirMovimento");
+		reduzir.ButtonPressed = Preferencias.ReduzirMovimento;
+		reduzir.Toggled += ativo => Preferencias.ReduzirMovimento = ativo;
+
 		GetNode<Button>("%BotaoJogar").Pressed += AoJogar;
 		GetNode<Button>("%BotaoSair").Pressed += AoSair;
 		GetNode<Button>("%BotaoJogar").GrabFocus();
