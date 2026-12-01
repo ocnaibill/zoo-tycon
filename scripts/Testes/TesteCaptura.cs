@@ -117,6 +117,17 @@ public partial class TesteCaptura : Node
 		FechaModal(f);
 		await ToSignal(GetTree().CreateTimer(0.6), Godot.Timer.SignalName.Timeout);
 		await Salvar("14_fase3_amanhecer_moedas");
+		// demo: última rodada da última fase, com todos os cuidados em dia
+		Clica(f, "BotaoEncerrar");
+		FechaModal(f);
+		for (var i = 0; i < 3; i++)
+		{
+			Clica(f, $"Ponto{i + 1}");
+			Cuidado(f, 0); Cuidado(f, 1); Cuidado(f, 2);
+		}
+		Clica(f, "Ponto1");
+		await ToSignal(GetTree().CreateTimer(4.0), Godot.Timer.SignalName.Timeout);
+		await Salvar("15_fase3_ultima_rodada");
 		f.QueueFree();
 		await Frames(1);
 
