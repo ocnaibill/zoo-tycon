@@ -102,7 +102,7 @@ public partial class AnimalVivo : Control
 		t.TweenProperty(_img, "position:y", baseY, 0.16f).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
 		t.Parallel().TweenProperty(_img, "scale", new Vector2(1.12f, 0.88f), 0.16f);
 		t.TweenProperty(_img, "scale", Vector2.One, 0.25f).SetTrans(Tween.TransitionType.Elastic).SetEase(Tween.EaseType.Out);
-		Juice.Flutuar(Juice.Tex("coracao"), PosicaoCabeca());
+		Juice.Flutuar(Juice.Tex("emote_feliz"), PosicaoCabeca(), 3f);
 	}
 
 	/// <summary>Ponto acima da cabeça do animal, em coordenadas globais de canvas.</summary>
@@ -163,7 +163,7 @@ public partial class AnimalVivo : Control
 				if (_entrando)
 				{
 					_entrando = false;
-					Juice.Flutuar(Juice.Tex("coracao"), PosicaoCabeca());
+					Juice.Flutuar(Juice.Tex("emote_coracao"), PosicaoCabeca(), 3f);
 				}
 				MudarPara(Estado.Parado);
 			}
@@ -184,8 +184,9 @@ public partial class AnimalVivo : Control
 		if (_proximoBalao <= 0f)
 		{
 			_proximoBalao = _rng.RandfRange(7f, 13f);
-			if (BemEstar >= 75) Juice.Flutuar(Juice.Tex("coracao"), PosicaoCabeca(), 2.5f);
-			else if (BemEstar < 45) Juice.Flutuar(Juice.Tex("triste"), PosicaoCabeca(), 3f, 18f, 1.6f);
+			if (BemEstar >= 75) Juice.Flutuar(Juice.Tex("emote_coracao"), PosicaoCabeca(), 3f);
+			else if (BemEstar < 45)
+				Juice.Flutuar(Juice.Tex(_rng.Randf() < 0.5f ? "emote_triste" : "emote_zzz"), PosicaoCabeca(), 3f, 18f, 1.6f);
 		}
 
 		QueueRedraw();

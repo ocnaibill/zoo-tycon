@@ -204,8 +204,9 @@ public partial class PontoRecinto : Button
 		t.TweenCallback(Callable.From(() =>
 		{
 			var g = GetGlobalTransformWithCanvas();
-			Juice.Rajada("poeira", g * new Vector2(Size.X * 0.25f, Size.Y * 0.75f), 8, 90f, 120f, 2.5f);
-			Juice.Rajada("poeira", g * new Vector2(Size.X * 0.75f, Size.Y * 0.75f), 8, 90f, 120f, 2.5f);
+			foreach (var x in new[] { 0.2f, 0.5f, 0.8f })
+				Juice.AnimacaoUnica("poeira_anel", 8, g * new Vector2(Size.X * x, Size.Y * 0.68f), 3f, 18f);
+			Juice.AnimacaoUnica("fumaca", 6, g * new Vector2(Size.X * 0.5f, Size.Y * 0.45f), 3f, 12f);
 			Juice.Tremer(this, 3f, 0.2f);
 			_animal.Visible = true;
 			_animal.Entrar();

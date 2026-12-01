@@ -14,12 +14,11 @@ public partial class FluxoVisitantes : Control
 	const int MaximoEmCena = 12;
 	const float Velocidade = 95f;
 	const float VisitantesPorSegundoBase = 30f;
-	const int Celula = 64;
+	const int Celula = 16;
+	const float Escala = 2f;
 
-	// linhas da folha (Basic Character Set): baixo, direita, esquerda, cima
+	// linhas das folhas de pessoas: baixo, direita, esquerda, cima (4 passos por linha)
 	const int Baixo = 0, Direita = 1, Esquerda = 2, Cima = 3;
-
-	static readonly string[] Cores = { "black", "blue", "green", "pink", "red", "white" };
 
 	readonly RandomNumberGenerator _rng = new();
 	readonly List<(Vector2 pos, int bemEstar)> _destinos = new();
@@ -35,10 +34,13 @@ public partial class FluxoVisitantes : Control
 	{
 		MouseFilter = MouseFilterEnum.Ignore;
 		_rng.Randomize();
-		foreach (var cor in Cores)
+		// todas as folhas de pessoas (no jogo exportado os arquivos aparecem como .png.import/.remap)
+		var nomes = new HashSet<string>();
+		foreach (var arquivo in DirAccess.GetFilesAt("res://assets/art/pessoas"))
 		{
-			var caminho = $"res://assets/art/pessoas/visitante_{cor}.png";
-			if (ResourceLoader.Exists(caminho)) _folhas.Add(GD.Load<Texture2D>(caminho));
+			var nome = arquivo.Replace(".import", "").Replace(".remap", "");
+			if (nome.EndsWith(".png") && nomes.Add(nome))
+				_folhas.Add(GD.Load<Texture2D>($"res://assets/art/pessoas/{nome}"));
 		}
 	}
 
@@ -72,8 +74,8 @@ public partial class FluxoVisitantes : Control
 		var visitante = new Visitante(_folhas[_rng.RandiRange(0, _folhas.Count - 1)]);
 		AddChild(visitante);
 
-		// os pés ficam ~4 px acima da base da célula
-		var pes = visitante.Size.Y - 4f;
+		// os pés ficam ~1 px acima da base da célula
+		var pes = visitante.Size.Y - Escala;
 		var y = _yTrilha + _rng.RandfRange(-18f, 16f) - pes;
 		var xDestino = destino.X + _rng.RandfRange(-70f, 70f) - visitante.Size.X / 2f;
 		var inicio = new Vector2(-visitante.Size.X, y);
@@ -98,8 +100,8 @@ public partial class FluxoVisitantes : Control
 		t.TweenCallback(Callable.From(() =>
 		{
 			var cabeca = visitante.GetGlobalTransformWithCanvas() * new Vector2(visitante.Size.X / 2f, 0f);
-			if (bemEstar >= 70) Juice.Flutuar(Juice.Tex("coracao"), cabeca, 2.5f, 26f);
-			else if (bemEstar < 45) Juice.Flutuar(Juice.Tex("triste"), cabeca, 2.5f, 18f, 1.4f);
+			if (bemEstar >= 70) Juice.Flutuar(Juice.Tex(_rng.Randf() < 0.7f ? "emote_coracao" : "emote_feliz"), cabeca, 2.5f, 26f);
+			else if (bemEstar < 45) Juice.Flutuar(Juice.Tex(_rng.Randf() < 0.5f ? "emote_triste" : "emote_coracao_partido"), cabeca, 2.5f, 18f, 1.4f);
 		}));
 		t.TweenInterval(_rng.RandfRange(0.8f, 1.8f));
 		Andar(t, visitante, portao, chegada, acima ? Baixo : Cima);
@@ -123,14 +125,14 @@ public partial class FluxoVisitantes : Control
 
 		public Visitante(Texture2D folha)
 		{
-			_atlas = new AtlasTexture { Atlas = folha, Region = new Rect2(Celula, 0, Celula, Celula) };
+			_atlas = new AtlasTexture { Atlas = folha, Region = new Rect2(0, 0, Celula, Celula) };
 			Texture = _atlas;
 			MouseFilter = MouseFilterEnum.Ignore;
 			TextureFilter = TextureFilterEnum.Nearest;
 			ExpandMode = ExpandModeEnum.IgnoreSize;
 			StretchMode = StretchModeEnum.Scale;
-			Size = new Vector2(Celula, Celula);
-			PivotOffset = new Vector2(Celula / 2f, Celula - 4f);
+			Size = new Vector2(Celula, Celula) * Escala;
+			PivotOffset = new Vector2(Size.X / 2f, Size.Y - Escala);
 		}
 
 		public void Andar(int linha)
@@ -144,18 +146,17 @@ public partial class FluxoVisitantes : Control
 			_linha = linha;
 			_andando = false;
 			Rotation = 0f;
-			_atlas.Region = new Rect2(Celula, _linha * Celula, Celula, Celula);
+			_atlas.Region = new Rect2(0, _linha * Celula, Celula, Celula);
 		}
 
 		public override void _Process(double delta)
 		{
 			if (!_andando) return;
 			_tempo += (float)delta;
-			var passo = (int)(_tempo * 8f) % 4;          // 0,1,2,1
-			var coluna = passo == 3 ? 1 : passo;
+			var coluna = (int)(_tempo * 7f) % 4;
 			_atlas.Region = new Rect2(coluna * Celula, _linha * Celula, Celula, Celula);
 			// gingado do passo
-			Rotation = Preferencias.ReduzirMovimento ? 0f : Mathf.Sin(_tempo * 16f) * 0.06f;
+			Rotation = Preferencias.ReduzirMovimento ? 0f : Mathf.Sin(_tempo * 14f) * 0.05f;
 		}
 	}
 }

@@ -170,7 +170,7 @@ public static class Juice
 	// ------------------------------------------------------------ partículas
 
 	/// <summary>Rajada única de partículas (poeira, folhas, moedas) num ponto global.</summary>
-	public static void Rajada(string textura, Vector2 posGlobal, int quantidade = 12, float velocidade = 120f, float gravidade = 260f, float escala = 2f, float vida = 0.8f)
+	public static void Rajada(string textura, Vector2 posGlobal, int quantidade = 12, float velocidade = 120f, float gravidade = 260f, float escala = 2f, float vida = 0.8f, int quadros = 1)
 	{
 		if (Camada == null) return;
 		var tex = Tex(textura);
@@ -199,15 +199,38 @@ public static class Juice
 		curva.AddPoint(new Vector2(0.7f, 1));
 		curva.AddPoint(new Vector2(1, 0));
 		p.ScaleAmountCurve = curva;
+		if (quadros > 1)
+		{
+			// folha de animação: cada partícula percorre os quadros (ex.: folha girando)
+			p.Material = new CanvasItemMaterial { ParticlesAnimation = true, ParticlesAnimHFrames = quadros, ParticlesAnimVFrames = 1, ParticlesAnimLoop = true };
+			p.AnimSpeedMin = 1.5f;
+			p.AnimSpeedMax = 3f;
+			p.AnimOffsetMax = 1f;
+		}
 		var fade = new Gradient();
-		fade.SetColor(0, new Color(1, 1, 1, textura == "poeira" ? 0.7f : 1f));
+		fade.SetColor(0, Colors.White);
 		fade.SetColor(1, new Color(1, 1, 1, 0));
 		p.ColorRamp = fade;
-		if (textura == "poeira") p.Color = new Color(0.93f, 0.84f, 0.68f);
 		Camada.AddChild(p);
 		p.Position = Local(posGlobal);
 		p.Emitting = true;
 		p.Finished += p.QueueFree;
+	}
+
+	/// <summary>Toca uma vez uma folha de animação horizontal (poeira, fumaça) num ponto global.</summary>
+	public static void AnimacaoUnica(string textura, int quadros, Vector2 posGlobal, float escala = 3f, float fps = 16f)
+	{
+		if (Camada == null) return;
+		var tex = Tex(textura);
+		if (tex == null || quadros < 1) return;
+		var tam = new Vector2(tex.GetWidth() / quadros, tex.GetHeight());
+		var atlas = new AtlasTexture { Atlas = tex, Region = new Rect2(Vector2.Zero, tam) };
+		var sprite = NovoIcone(atlas, escala);
+		Camada.AddChild(sprite);
+		sprite.Position = Local(posGlobal) - sprite.Size / 2f;
+		var t = sprite.CreateTween();
+		t.TweenMethod(Callable.From<int>(q => atlas.Region = new Rect2(q * tam.X, 0, tam.X, tam.Y)), 0, quadros - 1, quadros / fps);
+		t.TweenCallback(Callable.From(sprite.QueueFree));
 	}
 
 	/// <summary>Chuva de pétalas de ipê pela tela toda (vitória).</summary>

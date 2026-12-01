@@ -166,6 +166,6 @@ text = "Sair"
 [node name="Rodape" type="Label" parent="Centro/Painel/Margem/Caixa"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-text = "Arte e áudio do projeto, com bases CC0 de ScratchIO e ATMANAN (OpenGameArt) · Fonte Atkinson Hyperlegible (SIL OFL) · Créditos completos em CREDITS.md"
+text = "Arte e áudio do projeto, com recursos CC0 de ScratchIO, pixel-boy (Ninja Adventure) e Ulerinn (Citizens 1) · Fonte Atkinson Hyperlegible (SIL OFL) · Créditos completos em CREDITS.md"
 horizontal_alignment = 1
 autowrap_mode = 3

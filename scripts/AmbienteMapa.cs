@@ -4,24 +4,37 @@ using Godot;
 namespace RefugioDoCerrado;
 
 /// <summary>
-/// Vida de fundo do mapa, só decorativa: cupinzeiros e tufos de capim (com balanço ao
-/// vento), sombras de nuvem passando e borboletas. Fica entre o fundo e os recintos.
+/// Vida de fundo do mapa, só decorativa: cupinzeiros, capim, arbustos, flores e pedras
+/// (Ninja Adventure, CC0) balançando ao vento, sombras de nuvem passando e borboletas. Fica entre o fundo e os recintos.
 /// </summary>
 public partial class AmbienteMapa : Control
 {
-	// posições relativas (0–1) escolhidas para não ficar sob recintos nem árvores
+	// posições relativas (0–1, base do sprite) escolhidas para não ficar sob recintos, árvores e lagoa
 	static readonly Vector2[] Cupinzeiros = { new(0.385f, 0.47f), new(0.95f, 0.47f), new(0.27f, 0.93f), new(0.86f, 0.90f) };
-	static readonly Vector2[] Capins =
+
+	// (sprite do cenário, posição, balança ao vento?)
+	static readonly (string nome, Vector2 pos, bool vento)[] Plantas =
 	{
-		new(0.06f, 0.47f), new(0.20f, 0.50f), new(0.31f, 0.45f), new(0.47f, 0.44f), new(0.57f, 0.49f),
-		new(0.72f, 0.46f), new(0.81f, 0.44f), new(0.92f, 0.52f), new(0.08f, 0.97f), new(0.70f, 0.97f),
-		new(0.96f, 0.72f), new(0.75f, 0.62f), new(0.52f, 0.30f), new(0.43f, 0.06f),
+		("capim_alto_a", new(0.06f, 0.47f), true), ("capim_alto_b", new(0.20f, 0.50f), true),
+		("capim_alto_c", new(0.31f, 0.46f), true), ("capim_alto_a", new(0.47f, 0.45f), true),
+		("capim_alto_a", new(0.92f, 0.53f), true), ("capim_alto_b", new(0.97f, 0.74f), true),
+		("capim_alto_b", new(0.95f, 0.97f), true), ("capim_alto_c", new(0.70f, 0.99f), true),
+		("arbusto_a", new(0.38f, 0.41f), true), ("arbusto_b", new(0.61f, 0.41f), true),
+		("arbusto_a", new(0.88f, 0.99f), true), ("capim_alto_c", new(0.72f, 0.46f), true),
+		("girassol", new(0.88f, 0.48f), true), ("flor_vermelha", new(0.27f, 0.47f), true),
+		("margarida_fixa", new(0.99f, 0.86f), true), ("flor_vermelha", new(0.03f, 0.99f), true),
+		("pedra_laranja", new(0.975f, 0.61f), false), ("pedra_laranja", new(0.31f, 0.99f), false),
+		("pedra_areia", new(0.02f, 0.56f), false),
 	};
+
+	static readonly Vector2[] Margaridas = { new(0.12f, 0.51f), new(0.78f, 0.99f), new(0.66f, 0.47f) };
 
 	readonly RandomNumberGenerator _rng = new();
 	readonly List<Borboleta> _borboletas = new();
 	readonly List<(Vector2 pos, float raio, float vel)> _nuvens = new();
 	Texture2D _asaA, _asaB;
+	readonly List<AtlasTexture> _margaridas = new();
+	float _tempoMargarida;
 
 	public override void _Ready()
 	{
@@ -33,14 +46,27 @@ public partial class AmbienteMapa : Control
 		Texture2D cupim = GD.Load<Texture2D>("res://assets/art/cenario/cupinzeiro.png");
 		foreach (var p in Cupinzeiros) Adicionar(cupim, p, 3f, null);
 
-		var capim = GD.Load<Texture2D>("res://assets/art/cenario/capim.png");
-		for (var i = 0; i < Capins.Length; i++)
+		for (var i = 0; i < Plantas.Length; i++)
 		{
-			var m = new ShaderMaterial { Shader = vento };
-			m.SetShaderParameter("fase", i * 0.9f);
-			m.SetShaderParameter("amplitude", reduzido ? 0f : 3f);
-			m.SetShaderParameter("velocidade", 1.8f + (i % 3) * 0.3f);
-			Adicionar(capim, Capins[i], 3f, m);
+			var (nome, pos, balanca) = Plantas[i];
+			ShaderMaterial m = null;
+			if (balanca)
+			{
+				m = new ShaderMaterial { Shader = vento };
+				m.SetShaderParameter("fase", i * 0.9f);
+				m.SetShaderParameter("amplitude", reduzido ? 0f : 2f);
+				m.SetShaderParameter("velocidade", 1.6f + (i % 3) * 0.3f);
+			}
+			Adicionar(GD.Load<Texture2D>($"res://assets/art/cenario/{nome}.png"), pos, 2f, m);
+		}
+
+		// margaridas animadas (folha de 4 quadros do Ninja Adventure)
+		var folhaMargarida = GD.Load<Texture2D>("res://assets/art/fx/margarida.png");
+		for (var i = 0; i < Margaridas.Length; i++)
+		{
+			var atlas = new AtlasTexture { Atlas = folhaMargarida, Region = new Rect2(0, 0, 16, 16) };
+			_margaridas.Add(atlas);
+			Adicionar(atlas, Margaridas[i], 2f, null);
 		}
 
 		_asaA = GD.Load<Texture2D>("res://assets/art/fx/borboleta_a.png");
@@ -91,6 +117,12 @@ public partial class AmbienteMapa : Control
 			_nuvens[i] = (pos, raio, vel);
 		}
 		foreach (var b in _borboletas) b.Voar(dt, Size);
+		_tempoMargarida += dt;
+		for (var i = 0; i < _margaridas.Count; i++)
+		{
+			var q = (int)(_tempoMargarida * 4f + i) % 4;
+			_margaridas[i].Region = new Rect2(q * 16, 0, 16, 16);
+		}
 		QueueRedraw();
 	}
 

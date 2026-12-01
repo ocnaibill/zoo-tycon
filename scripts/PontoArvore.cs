@@ -150,8 +150,8 @@ public partial class PontoArvore : Button
 		_plantioPendente = false;
 		Juice.Brotar(_icone, 0.6f);
 		var base_ = GetGlobalTransformWithCanvas() * new Vector2(Size.X / 2f, Size.Y - 18f);
-		Juice.Rajada("folha", base_ - new Vector2(0, 30), 14, 150f, 220f, 2.5f, 1.0f);
-		Juice.Rajada("poeira", base_, 6, 60f, 80f, 2f);
+		Juice.Rajada("folha_anim", base_ - new Vector2(0, 30), 12, 150f, 200f, 2.5f, 1.1f, 6);
+		Juice.AnimacaoUnica("poeira_anel", 8, base_, 3f, 18f);
 	}
 
 	void AtualizarPetalas(bool ativo)

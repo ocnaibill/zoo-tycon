@@ -44,36 +44,6 @@
     <circle cx="1120" cy="518" r="4"/><circle cx="1360" cy="538" r="5"/><circle cx="1420" cy="548" r="4"/>
   </g>
 
-  <!-- arbustos e pedras -->
-  <g>
-    <ellipse cx="148" cy="404" rx="40" ry="24" fill="#4c7038"/>
-    <circle cx="132" cy="392" r="24" fill="#5d8442"/><circle cx="164" cy="396" r="20" fill="#668f49"/>
-    <ellipse cx="806" cy="376" rx="52" ry="28" fill="#4c7038"/>
-    <circle cx="788" cy="362" r="30" fill="#5d8442"/><circle cx="828" cy="366" r="24" fill="#668f49"/>
-    <ellipse cx="1110" cy="416" rx="46" ry="24" fill="#4c7038"/>
-    <circle cx="1094" cy="402" r="26" fill="#5d8442"/><circle cx="1130" cy="406" r="22" fill="#668f49"/>
-    <ellipse cx="1510" cy="190" rx="48" ry="26" fill="#4c7038"/>
-    <circle cx="1494" cy="176" r="28" fill="#5d8442"/><circle cx="1532" cy="182" r="22" fill="#668f49"/>
-    <ellipse cx="610" cy="860" rx="56" ry="28" fill="#4c7038"/>
-    <circle cx="592" cy="846" r="32" fill="#5d8442"/><circle cx="634" cy="850" r="24" fill="#668f49"/>
-  </g>
-  <g fill="#9b927e" stroke="#746d5c" stroke-width="5">
-    <path d="M462 118 L500 102 L536 124 L524 156 L482 160 Z"/>
-    <path d="M1322 838 L1358 824 L1390 846 L1378 878 L1338 876 Z"/>
-    <path d="M1016 190 L1042 180 L1064 198 L1054 222 L1024 218 Z"/>
-  </g>
-
-  <!-- flores do cerrado -->
-  <g fill="#f0c95a">
-    <circle cx="248" cy="330" r="6"/><circle cx="264" cy="342" r="5"/><circle cx="684" cy="260" r="6"/>
-    <circle cx="702" cy="270" r="5"/><circle cx="950" cy="390" r="6"/><circle cx="968" cy="380" r="5"/>
-    <circle cx="1240" cy="320" r="6"/><circle cx="1258" cy="332" r="5"/><circle cx="520" cy="880" r="6"/>
-  </g>
-  <g fill="#e08a68">
-    <circle cx="356" cy="214" r="6"/><circle cx="370" cy="226" r="5"/><circle cx="1450" cy="700" r="6"/>
-    <circle cx="1468" cy="712" r="5"/><circle cx="760" cy="860" r="6"/><circle cx="778" cy="870" r="5"/>
-  </g>
-
   <!-- entrada / portão -->
   <g>
     <rect x="-20" y="604" width="70" height="22" rx="8" fill="#7d5d35"/>
