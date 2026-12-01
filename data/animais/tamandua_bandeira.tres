@@ -13,3 +13,4 @@ Cor = Color(0.69, 0.59, 0.42, 1)
 SpriteAndar = "res://assets/art/animais/tamandua_bandeira_andar.png"
 SpriteParado = "res://assets/art/animais/tamandua_bandeira_parado.png"
 LarguraQuadro = 96
+EscalaMapa = 1.5

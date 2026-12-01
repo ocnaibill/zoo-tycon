@@ -13,3 +13,4 @@ Cor = Color(0.84, 0.43, 0.18, 1)
 SpriteAndar = "res://assets/art/animais/lobo_guara_andar.png"
 SpriteParado = "res://assets/art/animais/lobo_guara_parado.png"
 LarguraQuadro = 64
+EscalaMapa = 2.0

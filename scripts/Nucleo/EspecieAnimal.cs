@@ -22,6 +22,8 @@ public partial class EspecieAnimal : Resource
 	[Export] public string SpriteParado { get; set; } = "";
 	/// <summary>Largura de cada quadro das folhas, em pixels.</summary>
 	[Export] public int LarguraQuadro { get; set; } = 64;
+	/// <summary>Escala do sprite no mapa (define o tamanho relativo entre as espécies).</summary>
+	[Export] public float EscalaMapa { get; set; } = 2f;
 
 	public Texture2D CarregarFolha(string caminho) =>
 		string.IsNullOrWhiteSpace(caminho) || !ResourceLoader.Exists(caminho) ? null : GD.Load<Texture2D>(caminho);

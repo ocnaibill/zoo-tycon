@@ -11,7 +11,6 @@ namespace RefugioDoCerrado;
 /// </summary>
 public partial class AnimalVivo : Control
 {
-	const float Escala = 2f;
 	const float FpsAndar = 10f;
 	const float FpsParado = 6f;
 
@@ -22,6 +21,7 @@ public partial class AnimalVivo : Control
 	AtlasTexture _atlas;
 	Texture2D _folhaAndar, _folhaParado;
 	int _largura;
+	float _escala = 2f;
 	Vector2 _quadro;
 
 	Estado _estado = Estado.Parado;
@@ -48,6 +48,7 @@ public partial class AnimalVivo : Control
 		_folhaAndar = especie?.CarregarFolha(especie.SpriteAndar);
 		_folhaParado = especie?.CarregarFolha(especie.SpriteParado) ?? _folhaAndar;
 		_largura = especie?.LarguraQuadro ?? 64;
+		_escala = especie?.EscalaMapa ?? 2f;
 		if (_folhaAndar == null) return;
 
 		_quadro = new Vector2(_largura, _folhaAndar.GetHeight());
@@ -59,7 +60,7 @@ public partial class AnimalVivo : Control
 			TextureFilter = TextureFilterEnum.Nearest,
 			ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
 			StretchMode = TextureRect.StretchModeEnum.Scale,
-			Size = _quadro * Escala,
+			Size = _quadro * _escala,
 		};
 		_img.PivotOffset = new Vector2(_img.Size.X / 2f, _img.Size.Y);
 		AddChild(_img);
