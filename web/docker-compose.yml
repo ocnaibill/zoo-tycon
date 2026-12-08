@@ -1,0 +1,12 @@
+# No homelab: docker compose -f web/docker-compose.yml up -d --build
+# O jogo fica em http://<ip-do-servidor>:8090. Para a internet, coloque atrás de
+# um proxy com HTTPS (Caddy, Traefik, Nginx Proxy Manager) ou de um Cloudflare Tunnel.
+services:
+  refugio:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+    image: refugio-do-cerrado-web
+    ports:
+      - "8090:80"
+    restart: unless-stopped

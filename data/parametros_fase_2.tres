@@ -1,38 +1,38 @@
 [gd_resource type="Resource" script_class="ParametrosFase" load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://scripts/Nucleo/ParametrosFase.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/Nucleo/ParametrosFase.gd" id="1"]
 [ext_resource type="Resource" path="res://data/animais/tamandua_bandeira.tres" id="2"]
 [ext_resource type="Resource" path="res://data/arvores/ipe_amarelo.tres" id="3"]
 [ext_resource type="Resource" path="res://data/arvores/pequi.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
-Numero = 2
-Nome = "Parceria com o tamanduá"
-Animal = ExtResource("2")
-Rodadas = 3
-NumeroRecintos = 2
-AnimaisMinimos = 2
-ArvoresMinimas = 0
-PermiteArvores = true
-ApoioTransicao = 400
-NecessidadeMinimaTransicao = 60
-Arvore1 = ExtResource("3")
-Arvore2 = ExtResource("4")
-SaldoInicial = 0
-CustoRecinto = 450
-OperacaoPorRecinto = 20
-PrecoIngresso = 2
-VisitantesBase = 20
-VisitantesPorPontoBemEstar = 0.4
-CustoAlimentacao = 40
-CustoAgua = 15
-CustoManutencao = 30
-NecessidadeInicial = 70
-EfeitoCuidado = 50
-QuedaAlimentacao = 25
-QuedaAgua = 25
-QuedaManutencao = 15
-MetaBemEstar = 70
-NecessidadeMinima = 40
-ReservaMinima = 80
+numero = 2
+nome = "Parceria com o tamanduá"
+animal = ExtResource("2")
+rodadas = 3
+numero_recintos = 2
+animais_minimos = 2
+arvores_minimas = 0
+permite_arvores = true
+apoio_transicao = 400
+necessidade_minima_transicao = 60
+arvore1 = ExtResource("3")
+arvore2 = ExtResource("4")
+saldo_inicial = 0
+custo_recinto = 450
+operacao_por_recinto = 20
+preco_ingresso = 2
+visitantes_base = 20
+visitantes_por_ponto_bem_estar = 0.4
+custo_alimentacao = 40
+custo_agua = 15
+custo_manutencao = 30
+necessidade_inicial = 70
+efeito_cuidado = 50
+queda_alimentacao = 25
+queda_agua = 25
+queda_manutencao = 15
+meta_bem_estar = 70
+necessidade_minima = 40
+reserva_minima = 80

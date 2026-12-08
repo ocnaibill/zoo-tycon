@@ -8,6 +8,7 @@ Controle de mudanças (item 4.10 do Plano de Projeto). Cada linha registra o que
 |---|---|---|
 | 2026-10-22 | **2D com visão superior** (sem 2.5D/isometria) | Menor custo de arte e de código para três iniciantes; combina com mapa de pontos predefinidos e interface de gestão |
 | 2026-10-22 | **Godot 4.7.2 .NET com C#** (os documentos do Marco 1 citam GDScript) | Bianco já tem base em C#/Unity; tipagem forte ajuda a manter as regras testáveis |
+| 2026-12-08 | **Jogo portado de C# para GDScript**; editor .NET mantido só para o plugin do MCP | O Godot 4 não exporta projetos C# para web, e a ideia é deixar o jogo jogável no navegador. Volta à linguagem do GDD do Marco 1; os testes de balanceamento e de interface deram os mesmos números da versão C# |
 | 2026-10-22 | Git LFS para arte, áudio e fontes; `CREDITS.md` obrigatório para todo recurso externo | Evitar repositório pesado e problemas de licença |
 | 2026-11-03 | Protótipo inicial = **fatia vertical da fase 1 em graybox** | Prazo de 04/11; fases 2 e 3 e árvores ficaram para o Alpha |
 | 2026-11-03 | Animal da fase 1: **lobo-guará** | Citado primeiro no GDD |
@@ -32,7 +33,8 @@ Controle de mudanças (item 4.10 do Plano de Projeto). Cada linha registra o que
 
 | Tema | GDD (Marco 1) | Versão atual | Observação |
 |---|---|---|---|
-| Linguagem | GDScript | C# | Documentos do Marco 1 devem ser atualizados |
+| Linguagem | GDScript | GDScript | Foi C# entre 22/10 e 08/12/2026; voltou ao previsto para permitir o export web |
+| Plataforma | PC | PC e navegador | Export web em [`web/`](../web/) |
 | Rodadas por fase | “cerca de três” | 3 em todas as fases | Dentro do previsto |
 | Objetivo | Bem-estar, saldo e cuidados | Bem-estar ≥ meta, cada necessidade ≥ 40, reserva mínima, animais e árvores exigidos | A reserva e as árvores entram nas fases 2 e 3 |
 | Bem-estar | Escala 0–100 | Média das necessidades de todos os recintos + bônus das árvores (máx. +6) | Detalha o indicador e dá efeito à arborização |
@@ -80,7 +82,7 @@ Todos os números econômicos foram **propostos pelo desenvolvedor** e provados 
 - [ ] Executar o teste externo com jogadores e registrar observações ([`roteiro-teste-externo.md`](roteiro-teste-externo.md)).
 - [ ] Recalibrar os números a partir do teste externo, se necessário.
 - [ ] Testar as builds em máquinas reais: o Windows só foi testado sob Wine e o macOS não foi executado nem assinado.
-- [ ] Atualizar os PDFs do Marco 1 (GDD e Plano) para C# e para o estado atual.
+- [ ] Atualizar os PDFs do Marco 1 (GDD e Plano) para o estado atual (a linguagem voltou a ser GDScript, como no GDD).
 - [ ] Definir e registrar a licença de distribuição do código e da arte original.
 - [ ] Revisar os links das fontes antes da entrega final.
-- [ ] Decidir o destino de `scenes/main.tscn` e `scripts/Main.cs` (restos do esqueleto inicial, sem uso).
+- [ ] Decidir o destino de `scenes/main.tscn` e `scripts/Main.gd` (restos do esqueleto inicial, sem uso).

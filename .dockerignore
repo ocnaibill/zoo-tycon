@@ -1,0 +1,12 @@
+.git
+.godot
+.claude
+.ai-game-dev
+.env
+build
+export
+bin
+obj
+tools
+docs
+**/.DS_Store

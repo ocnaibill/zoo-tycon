@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-AudioManager="*res://scripts/AudioManager.cs"
-SessaoPartida="*res://scripts/SessaoPartida.cs"
+AudioManager="*res://scripts/AudioManager.gd"
+SessaoPartida="*res://scripts/SessaoPartida.gd"
 
 [display]
 

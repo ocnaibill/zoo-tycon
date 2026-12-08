@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/FaseJogo.cs" id="1"]
-[ext_resource type="Script" path="res://scripts/PontoRecinto.cs" id="2"]
+[ext_resource type="Script" path="res://scripts/FaseJogo.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/PontoRecinto.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/modal.tscn" id="3"]
-[ext_resource type="Script" path="res://scripts/FluxoVisitantes.cs" id="4"]
+[ext_resource type="Script" path="res://scripts/FluxoVisitantes.gd" id="4"]
 [ext_resource type="Texture2D" path="res://assets/art/fundo_cerrado.svg" id="5"]
 
 [node name="FaseJogo" type="Control"]

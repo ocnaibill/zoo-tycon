@@ -8,9 +8,9 @@ Projeto da disciplina **Projeto Aplicado VII — Jogos Digitais** (UnDF, 2026.2)
 Equipe: Bianco da Costa Oliveira, Jhon Wilker e Gabriel Domingos.
 
 - **Engine:** Godot 4.7.2 (versão **.NET / Mono**)
-- **Linguagem:** C#
+- **Linguagem:** GDScript (o C# fica só no plugin do MCP, que roda no editor)
 - **Estilo:** 2D com visão superior (top-down)
-- **Plataforma-alvo:** PC (Windows)
+- **Plataforma-alvo:** PC (Windows) e navegador (export web)
 
 Os documentos de planejamento (One-Page Concept, GDD do Marco 1 e Plano de Projeto) estão em [`docs/`](docs/).
 
@@ -71,7 +71,6 @@ Aperte F5, clique em **Jogar** e leia as instruções. Se a fase 1 abrir, o ambi
 Testes automáticos (sem abrir janela), a partir da pasta do projeto:
 
 ```bash
-dotnet build
 godot-mono --headless --path . res://scenes/testes/teste_nucleo.tscn          # balanceamento das três fases
 godot-mono --headless --path . res://scenes/testes/teste_fase_1.tscn         # fase 1 pela interface
 godot-mono --headless --path . res://scenes/testes/teste_jogo_completo.tscn  # partida completa 1 → 2 → 3
@@ -122,10 +121,12 @@ CREDITS.md          autoria, origem e licença de todo recurso externo
 
 O arquivo `scenes/fase_1.tscn` mantém o nome histórico, mas é a cena única do jogo e carrega o controlador `FaseJogo`, que serve às três fases.
 
-### Convenções de C# no Godot
+### Convenções de GDScript
 
-- A classe do script precisa ser `partial` e ter **o mesmo nome do arquivo** (`Main.cs` → `public partial class Main`). Sem isso o Godot não associa o script ao nó.
-- Namespace: `RefugioDoCerrado`.
+- O jogo é todo em GDScript para poder ser exportado para web (o Godot 4 não exporta projetos C# para web).
+- Arquivos com o nome da classe (`FaseJogo.gd` → `class_name FaseJogo`); funções e variáveis em `snake_case`, constantes em `MAIUSCULAS`.
+- Use tipos estáticos (`var saldo: int`, `func custo(c: int) -> int`): o editor acusa erros antes de rodar.
+- `AudioManager` e `SessaoPartida` são autoloads: acesse direto pelo nome, sem `class_name`.
 - Prefira cenas pequenas (uma por recinto, painel ou fase). Cada pessoa trabalhando em cenas diferentes evita conflito de merge nos `.tscn`.
 
 ---
@@ -156,6 +157,22 @@ godot-mono --headless --path . --export-release "macOS"             # build/maco
 - A pasta `build/` está no `.gitignore`: os executáveis **não** vão para o Git. Publique-os em *Releases* do GitHub.
 
 Teste o executável em outro computador antes de cada marco de entrega.
+
+### Exportar para web (navegador)
+
+O editor .NET não exporta para web, mesmo sem C# no jogo. O script [`web/exportar.sh`](web/exportar.sh) copia o projeto para uma pasta temporária sem o plugin do MCP, baixa só o template web oficial (~10 MB) e exporta com o Godot **padrão** 4.7.2:
+
+```bash
+GODOT=/caminho/do/godot-padrao web/exportar.sh   # gera build/web/index.html
+```
+
+Para publicar num servidor (homelab), a imagem Docker faz tudo sozinha, inclusive baixar o Godot:
+
+```bash
+docker compose -f web/docker-compose.yml up -d --build   # http://<servidor>:8090
+```
+
+Para abrir na internet, use HTTPS na frente (Caddy, Traefik, Nginx Proxy Manager ou Cloudflare Tunnel). O export é sem threads, então não precisa de cabeçalhos COOP/COEP.
 
 ---
 

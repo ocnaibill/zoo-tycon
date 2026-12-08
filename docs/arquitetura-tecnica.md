@@ -1,6 +1,6 @@
 # Arquitetura técnica
 
-Godot **4.7.2 .NET** (Mono), C# (`net8.0`), namespace `RefugioDoCerrado`, 2D com visão superior, renderizador **GL Compatibility**, janela base 1280×720 com esticamento `canvas_items` e aspecto `expand`. Os autoloads são `AudioManager` e `SessaoPartida`.
+Godot **4.7.2**, jogo em **GDScript** (o editor continua sendo o .NET só por causa do plugin do MCP, que é C#), 2D com visão superior, renderizador **GL Compatibility**, janela base 1280×720 com esticamento `canvas_items` e aspecto `expand`. Os autoloads são `AudioManager` e `SessaoPartida`.
 
 ## Pastas
 
@@ -20,7 +20,9 @@ addons/godot_mcp/       addon opcional de desenvolvimento
 docs/                   esta documentação
 ```
 
-> O arquivo `scenes/fase_1.tscn` conserva o nome histórico, mas é a cena única das três fases. Quem controla é `FaseJogo`; não existe mais `Fase1.cs`.
+> O arquivo `scenes/fase_1.tscn` conserva o nome histórico, mas é a cena única das três fases. Quem controla é `FaseJogo`; não existe mais `Fase1`.
+
+> Exportação web: [`web/`](../web/) monta uma cópia sem o plugin do MCP e exporta com o Godot padrão (o Godot 4 não exporta projetos .NET para web).
 
 ## Separação regras × apresentação
 
