@@ -42,12 +42,9 @@ func _ready() -> void:
 func _tocar_tema() -> void:
 	if _musica == null:
 		return
+	# o loop vem da importação (musica_noite.wav.import, loop_mode=Forward): no
+	# navegador o Godot toca "samples" pela Web Audio e ignora loop ajustado em código
 	var faixa := load("%s%s.wav" % [CAMINHO_AUDIO, FAIXA_TEMA]) as AudioStream
-	if faixa is AudioStreamWAV:
-		var wav := faixa as AudioStreamWAV
-		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		wav.loop_begin = 0
-		wav.loop_end = int(wav.get_length() * wav.mix_rate)
 	_musica.stream = faixa
 	_musica.play()
 
@@ -99,6 +96,9 @@ func _aplicar_volumes() -> void:
 		AudioServer.set_bus_volume_db(musica, -80.0 if volume_musica <= 0.001 else linear_to_db(volume_musica))
 
 
+## Os buses Music e SFX ficam em default_bus_layout.tres. Criá-los aqui em tempo
+## de execução deixa o jogo mudo no navegador (o grafo da Web Audio fica com um
+## ciclo Master -> bus -> Master), então isto é só uma rede de segurança.
 func _configurar_buses() -> void:
 	_garantir_bus("Music")
 	_garantir_bus("SFX")

@@ -20,6 +20,9 @@ COPY . .
 RUN GODOT=godot SAIDA=/site \
 	TEMPLATE_WEB="/opt/templates/${GODOT_VERSAO}.stable/web_nothreads_release.zip" \
 	bash web/exportar.sh
+# comprime uma vez aqui (gzip_static no nginx), em vez de a cada requisição
+RUN find /site -type f \( -name '*.wasm' -o -name '*.pck' -o -name '*.js' -o -name '*.html' \) \
+	-exec gzip -9 -k {} \;
 
 FROM nginx:1.27-alpine
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
