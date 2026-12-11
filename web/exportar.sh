@@ -20,6 +20,14 @@ GODOT_VERSAO=${GODOT_VERSAO:-4.7.2}
 SAIDA=${SAIDA:-$RAIZ/build/web}
 TEMPLATE_WEB=${TEMPLATE_WEB:-}
 
+# Os assets ficam no Git LFS: sem "git lfs pull", eles são só ponteiros de texto
+# e o export sai sem arte nem som (e sem erro fatal).
+if grep -rlsq --include='*.png' --include='*.wav' --include='*.ttf' \
+	'^version https://git-lfs' "$RAIZ/assets"; then
+	echo "ERRO: assets do Git LFS não baixados. Rode: git lfs install && git lfs pull" >&2
+	exit 1
+fi
+
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 

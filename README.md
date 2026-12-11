@@ -166,13 +166,14 @@ O editor .NET não exporta para web, mesmo sem C# no jogo. O script [`web/export
 GODOT=/caminho/do/godot-padrao web/exportar.sh   # gera build/web/index.html
 ```
 
-Para publicar num servidor (homelab), a imagem Docker faz tudo sozinha, inclusive baixar o Godot:
+Para publicar num servidor (homelab), a imagem Docker faz tudo sozinha, inclusive baixar o Godot. Os assets ficam no Git LFS, então o clone precisa do `git-lfs`:
 
 ```bash
-docker compose -f web/docker-compose.yml up -d --build   # http://<servidor>:8090
+git lfs install && git lfs pull
+docker compose -f web/docker-compose.yml up -d --build   # porta 8090
 ```
 
-Para abrir na internet, use HTTPS na frente (Caddy, Traefik, Nginx Proxy Manager ou Cloudflare Tunnel). O export é sem threads, então não precisa de cabeçalhos COOP/COEP.
+O Godot só roda no navegador em **contexto seguro**: HTTPS ou `localhost`. Abrir por `http://<ip-do-servidor>:8090` mostra o erro "Secure Context". Para a internet, coloque HTTPS na frente (Caddy, Traefik, Nginx Proxy Manager ou Cloudflare Tunnel). Para testar na rede local sem HTTPS, use um túnel SSH: `ssh -L 8090:<servidor>:8090 <host>` e abra `http://localhost:8090`. O export é sem threads, então não precisa de cabeçalhos COOP/COEP.
 
 ---
 
