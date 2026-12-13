@@ -41,7 +41,7 @@ rsync -a \
 	--exclude='.git/' --exclude='.godot/' --exclude='.DS_Store' \
 	--exclude='addons/godot_mcp/' --exclude='*.csproj' --exclude='*.sln' \
 	--exclude='bin/' --exclude='obj/' --exclude='build/' --exclude='export/' \
-	--exclude='tools/' --exclude='docs/' --exclude='web/' \
+	--exclude='tools/' --exclude='docs/' --exclude='web/' --exclude='video/' \
 	--exclude='.claude/' --exclude='.ai-game-dev/' --exclude='.env' \
 	--exclude='scenes/testes/' --exclude='scripts/Testes/' \
 	"$RAIZ/" "$COPIA/"

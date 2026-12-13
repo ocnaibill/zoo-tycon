@@ -1,0 +1,49 @@
+{
+  "motor": "kokoro",
+  "modelo": "mlx-community/Kokoro-82M-bf16",
+  "voz": "pf_dora",
+  "velocidade": 1.0,
+  "pausa_entre_frases": 0.3,
+  "segmentos": [
+    {
+      "id": "abertura",
+      "legenda": "O Cerrado é a savana mais rica em vida do planeta. E também um dos biomas mais ameaçados do Brasil."
+    },
+    {
+      "id": "ideia",
+      "legenda": "Foi pensando nisso que nasceu o Refúgio do Cerrado: um jogo de gestão em que você não compra nem captura animais. Você acolhe animais resgatados e cuida deles."
+    },
+    {
+      "id": "cultura",
+      "legenda": "Os hóspedes são símbolos do Cerrado: o lobo-guará, o tamanduá-bandeira e o tatu-canastra. E no mapa crescem árvores nativas, como o ipê-amarelo e o pequi."
+    },
+    {
+      "id": "ensina",
+      "legenda": "Cada espécie tem uma ficha educativa, com informações de fontes como o ICMBio e a Embrapa. Jogar também é aprender."
+    },
+    {
+      "id": "objetivo",
+      "legenda": "O desafio é equilibrar tudo: bem-estar, orçamento e visitação. Animais bem cuidados atraem visitantes, e os visitantes ajudam a pagar os cuidados."
+    },
+    {
+      "id": "fase1",
+      "legenda": "Na primeira fase, você constrói o primeiro recinto e recebe um lobo-guará. A cada rodada, escolhe os cuidados: alimentação, água e manutenção. Tudo tem custo."
+    },
+    {
+      "id": "rodada",
+      "legenda": "Ao anoitecer, o refúgio fecha as contas. De manhã, chegam os visitantes, e o caixa volta a respirar."
+    },
+    {
+      "id": "vitoria",
+      "legenda": "Três rodadas depois: missão cumprida."
+    },
+    {
+      "id": "gancho",
+      "legenda": "Mas o refúgio está só começando. Quem será o próximo hóspede? E será que você consegue trazer a floresta de volta?"
+    },
+    {
+      "id": "chamada",
+      "legenda": "Refúgio do Cerrado. Jogue de graça, direto no navegador."
+    }
+  ]
+}

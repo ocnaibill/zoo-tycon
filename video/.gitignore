@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# gravação bruta e mídias geradas por scripts/ (refaça com scripts/preparar_midia.sh)
+.cache
+public/gravacao
+public/arte
+public/audio
+public/fontes
+public/narracao
+.tts
